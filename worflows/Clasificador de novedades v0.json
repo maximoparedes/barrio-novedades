@@ -1,0 +1,62 @@
+{
+  "name": "Clasificador de novedades v0",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "novedad",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "37d860e7-9f88-4bcf-bdad-40b63b18d7d9",
+      "name": "Webhook",
+      "webhookId": "3fcfef05-92d7-4a6b-a547-4e9a9fe0d806"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={\n     \"status\": \"recibido\",\n     \"echo\": \"{{ $json.body.mensaje }}\",\n     \"controller\": \"{{ $json.body.controller }}\",\n     \"timestamp\": \"{{ $now }}\"\n   }",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        208,
+        0
+      ],
+      "id": "6ac55262-7afc-4407-9b64-8211bcfda2a3",
+      "name": "Respond to Webhook"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "cb327f82-4822-4527-99a1-358201ea1205",
+  "meta": {
+    "instanceId": "7d2d958c765f1b884f60bae1eddac2bda9e686143dbfb2e6ef820e8bacb77c79"
+  },
+  "id": "CUgJhy9HJcYqnvVG",
+  "tags": []
+}
