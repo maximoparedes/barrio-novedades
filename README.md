@@ -1,57 +1,30 @@
-# Sistema de Novedades Operativas - Barrio Privado
+## Workflows disponibles
 
-Proyecto de automatización para la gestión de novedades detectadas por
-controllers durante recorridas operativas en barrio privado de 600 UF
-con complejo deportivo.
+| Workflow | Descripción | Costo aprox. | Cuándo usarlo |
+|---|---|---|---|
+| v0 | Prompt inicial básico | USD 0.0001/msg | Histórico |
+| v1 | Prompt mejorado con jerga del barrio | USD 0.0001/msg | Mensajes solo texto |
+| v2 - Vision | Texto + análisis de imagen | USD 0.005/msg | Cuando solo se necesita Vision |
+| v3 - Inteligente | Ruteo condicional automático | Variable | **Recomendado para producción** |
 
-## Estado actual: Semana 1 - MVP del clasificador
+El v3 detecta si el mensaje incluye foto y rutea automáticamente al modelo más eficiente.
 
-Workflow básico que recibe mensajes vía webhook y devuelve respuesta
-estructurada. Próximos pasos: integración con OpenAI (día 4-5) y
-WhatsApp Cloud API (semana 2).
+## Métricas
 
-## Stack tecnológico
+### Semana 1 - Día 4 (Prompt v0)
+- Casos probados: 8
+- Aciertos: 7
+- Tasa de acierto: 87,5%
+- Limitaciones identificadas: no distingue incidente vs control rutinario, áreas no validadas, UF sin extraer.
 
-- **n8n** (orquestador, self-hosted con Docker)
-- **OpenAI GPT-4o-mini** (clasificación con IA, próximamente)
-- **Airtable** (base de datos, próximamente)
-- **WhatsApp Cloud API** (canal de captura, próximamente)
-
-## Cómo levantar el entorno
-
-### Requisitos previos
-- Docker Desktop instalado y corriendo
-- Git instalado
-- VS Code (recomendado)
-
-### Pasos
-1. Cloná el repositorio.
-2. Levantá n8n: docker compose up -d
-3. Accedé a http://localhost:5678 y creá usuario admin.
-4. Importá el workflow desde `workflows/Clasificador_de_novedades_v0.json`.
-
-### Comandos útiles
-- Ver estado: `docker compose ps`
-- Ver logs: `docker compose logs -f n8n`
-- Apagar: `docker compose stop`
-- Levantar de nuevo: `docker compose start`
-
-## Estructura del proyecto
-barrio-novedades/
-├── docker-compose.yml    # Configuración de n8n con Docker
-├── .gitignore            # Archivos excluidos del repo
-├── README.md             # Este archivo
-├── workflows/            # Workflows exportados de n8n
-│   └── Clasificador_de_novedades_v0.json
-└── n8n-data/             # Datos de n8n (excluido de Git)
-
-## Métricas semana 1
-
-- Mensajes de prueba: 4
-- Respuestas exitosas: 4
-- Tasa de éxito: 100%
-- Próxima meta: clasificación con IA (semana 1 día 4-5)
-
-## Autor
-
-Estudiante de Ingeniería Informática - Proyecto ad honorem.
+### Semana 1 - Día 5 (Prompt v1)
+- Casos clave probados: 6
+- Aciertos: 6
+- Tasa de acierto: 100%
+- Mejoras incorporadas:
+  - Distinción Incidente / Control_rutinario / Conversacional
+  - Lista cerrada de áreas válidas
+  - Manejo de servicios externos (Bomberos/Policía/SAME)
+  - Extracción automática de UF
+  - Diccionario de jerga del barrio
+  - 7 ejemplos few-shot con casos reales
