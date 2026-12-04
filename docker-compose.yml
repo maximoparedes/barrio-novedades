@@ -4,11 +4,13 @@ services:
     container_name: n8n_barrio
     restart: unless-stopped
     ports:
-      - "5678:5678"
+      # Solo accesible desde esta PC (no desde otras máquinas de la red).
+      # Los túneles tipo ngrok/cloudflared corren en la misma PC, así que siguen funcionando.
+      - "127.0.0.1:5678:5678"
+    # El acceso a n8n se protege con la cuenta de dueño (email + contraseña) que se crea
+    # la primera vez que se abre http://localhost:5678. Se guarda en ./n8n-data, que no
+    # se sube al repo. (Las variables N8N_BASIC_AUTH_* ya no existen desde n8n 1.0.)
     environment:
-      - N8N_BASIC_AUTH_ACTIVE=true
-      - N8N_BASIC_AUTH_USER=${N8N_USER:-admin}
-      - N8N_BASIC_AUTH_PASSWORD=${N8N_PASSWORD:?Definí N8N_PASSWORD en el archivo .env (ver .env.example)}
       - N8N_HOST=localhost
       - N8N_PORT=5678
       - N8N_PROTOCOL=http

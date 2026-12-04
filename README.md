@@ -1,8 +1,9 @@
 ## Cómo levantarlo
 
-1. Copiá `.env.example` a `.env` y poné tu contraseña de n8n en `N8N_PASSWORD`.
-2. `docker compose up -d`
-3. Entrá a http://localhost:5678
+1. `docker compose up -d`
+2. Entrá a http://localhost:5678. La primera vez, n8n pide crear la cuenta de dueño
+   (email + contraseña): esa es la que protege el acceso. Queda guardada en `n8n-data/`,
+   que no se sube al repo.
 
 ## Workflows disponibles
 
