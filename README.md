@@ -1,3 +1,9 @@
+## Cómo levantarlo
+
+1. Copiá `.env.example` a `.env` y poné tu contraseña de n8n en `N8N_PASSWORD`.
+2. `docker compose up -d`
+3. Entrá a http://localhost:5678
+
 ## Workflows disponibles
 
 | Workflow | Descripción | Costo aprox. | Cuándo usarlo |
